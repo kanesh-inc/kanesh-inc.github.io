@@ -23,5 +23,5 @@ Served by GitHub Pages from the `main` branch root.
 
 ## Contact
 
-- Email: `kanesh-inc@gmail.com`
+- Email: `kanesh.inc@gmail.com`
 - LinkedIn: https://www.linkedin.com/in/chia-fu-lin-b18189280
