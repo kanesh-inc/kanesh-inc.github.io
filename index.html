@@ -1,591 +1,840 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kanesh — Verify everything. Reveal nothing.</title>
-<meta name="description" content="Privacy-preserving Digital Product Passports. Comply with the EU Digital Product Passport — without exposing your secrets." />
-<meta name="theme-color" content="#14181F" />
-<meta property="og:title" content="Kanesh — Verify everything. Reveal nothing." />
-<meta property="og:description" content="Comply with the EU Digital Product Passport — without exposing your secrets." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23E8820C'/><text x='50' y='73' font-size='66' font-family='Helvetica,sans-serif' font-weight='bold' fill='%23FFF8EC' text-anchor='middle'>K</text></svg>" />
-<style>
-  :root{
-    --cream:#FFF8EC;
-    --cream-2:#FFF3D9;
-    --paper:#FFFDF8;
-    --ink:#14181F;
-    --ink-2:#1F2937;
-    --body:#4B5563;
-    --muted:#6B7280;
-    --line:#F0E3CB;
-    --orange:#E8820C;
-    --orange-deep:#C2410C;
-    --amber:#F5B642;
-    --red:#B91C1C;
-    --shadow:0 4px 20px rgba(31,41,55,.07);
-    --shadow-lg:0 18px 48px rgba(31,41,55,.12);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:80px;}
-  body{
-    margin:0;background:var(--cream);color:var(--ink-2);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang TC","Microsoft JhengHei",sans-serif;
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  img{max-width:100%;display:block;}
-  a{color:inherit;}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 26px;}
-  .eyebrow{
-    display:inline-block;text-transform:uppercase;letter-spacing:2.6px;
-    font-weight:800;font-size:12.5px;color:var(--orange);margin-bottom:16px;
-  }
-  h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 18px;font-weight:800;}
-  h3{font-size:20px;line-height:1.3;margin:0 0 8px;font-weight:800;}
-  .lead{font-size:clamp(17px,2vw,20px);color:var(--body);max-width:680px;margin:0;}
-  .sec{padding:104px 0;}
-  .sec-head{max-width:780px;margin-bottom:8px;}
-
-  /* ============ nav ============ */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .25s,box-shadow .25s,border-color .25s;border-bottom:1px solid transparent;}
-  nav.stuck{background:rgba(255,248,236,.9);backdrop-filter:saturate(180%) blur(14px);border-bottom-color:var(--line);}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:24px;}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none;transition:color .25s;}
-  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--amber);flex:none;}
-  nav.stuck .brand{color:var(--orange-deep);}
-  .navlinks{display:flex;gap:26px;font-size:15px;font-weight:600;}
-  .navlinks a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s;}
-  nav.stuck .navlinks a{color:var(--body);}
-  .navlinks a:hover{color:var(--amber);}
-  nav.stuck .navlinks a:hover{color:var(--orange-deep);}
-  .navcta{
-    background:var(--orange);color:#fff;text-decoration:none;padding:10px 20px;
-    border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;transition:background .2s;
-  }
-  .navcta:hover{background:var(--orange-deep);}
-  @media(max-width:960px){.navlinks{display:none;}}
-
-  /* ============ hero ============ */
-  .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:180px 0 108px;}
-  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
-  .hero::before{
-    width:900px;height:900px;top:-400px;right:-220px;
-    background:radial-gradient(circle,rgba(232,130,12,.44) 0%,rgba(232,130,12,0) 66%);
-  }
-  .hero::after{
-    width:700px;height:700px;bottom:-400px;left:-200px;
-    background:radial-gradient(circle,rgba(245,182,66,.2) 0%,rgba(245,182,66,0) 68%);
-  }
-  .hero .wrap{position:relative;z-index:2;}
-  .badge{
-    display:inline-flex;align-items:center;gap:9px;
-    background:rgba(245,182,66,.12);border:1px solid rgba(245,182,66,.36);
-    color:var(--amber);border-radius:999px;padding:7px 16px 7px 12px;
-    font-size:13.5px;font-weight:700;letter-spacing:.3px;margin-bottom:26px;
-  }
-  .badge .pulse{
-    width:7px;height:7px;border-radius:50%;background:var(--amber);
-    box-shadow:0 0 0 0 rgba(245,182,66,.7);animation:pulse 2.4s infinite;
-  }
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(245,182,66,0);}100%{box-shadow:0 0 0 0 rgba(245,182,66,0);}}
-  .hero .kicker{
-    text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:13px;
-    color:rgba(255,243,209,.75);margin-bottom:18px;
-  }
-  .hero h1{
-    font-size:clamp(40px,6.6vw,74px);line-height:1.04;letter-spacing:-2.4px;
-    font-weight:800;margin:0 0 22px;max-width:14ch;
-  }
-  .hero h1 .grad{
-    background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 60%,#F97316 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero .sub{font-size:clamp(17px,2.2vw,21px);color:rgba(255,255,255,.72);max-width:600px;margin:0 0 38px;line-height:1.6;}
-  .btnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
-  .btn{
-    display:inline-block;text-decoration:none;font-weight:700;font-size:16.5px;
-    padding:15px 30px;border-radius:999px;transition:transform .15s,background .2s,box-shadow .2s;
-  }
-  .btn:hover{transform:translateY(-2px);}
-  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 26px rgba(232,130,12,.34);}
-  .btn-primary:hover{background:#F0900F;}
-  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.32);}
-  .btn-ghost:hover{border-color:rgba(255,255,255,.62);}
-  .hero-meta{
-    display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:58px;
-    padding-top:32px;border-top:1px solid rgba(255,255,255,.13);
-  }
-  .stat .n{font-size:30px;font-weight:900;color:var(--amber);letter-spacing:-1px;line-height:1.1;}
-  .stat .l{font-size:14px;color:rgba(255,255,255,.6);line-height:1.4;}
-  .hero .by{margin-top:44px;font-size:15.5px;color:rgba(255,243,209,.7);}
-
-  /* ============ generic ============ */
-  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-  @media(max-width:880px){.split{grid-template-columns:1fr;gap:38px;}}
-  .shot{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);background:#fff;border:1px solid var(--line);}
-
-  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:44px;}
-  .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:var(--shadow);}
-  .box .kicker{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
-  .box p{margin:0;color:var(--body);font-size:16px;line-height:1.6;}
-
-  .note{
-    margin-top:40px;background:var(--ink);color:var(--cream);border-radius:16px;
-    padding:24px 30px;font-size:clamp(16px,1.9vw,19.5px);line-height:1.5;box-shadow:var(--shadow);
-  }
-  .note b{color:var(--amber);font-weight:800;}
-
-  .dark{background:var(--ink);color:#fff;}
-  .dark h2{color:#fff;}
-  .dark .lead{color:rgba(255,255,255,.68);}
-  .dark .eyebrow{color:var(--amber);}
-
-  /* ============ problem ============ */
-  .horns{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px;}
-  @media(max-width:820px){.horns{grid-template-columns:1fr;}}
-  .horn{background:rgba(185,28,28,.09);border:1px solid rgba(185,28,28,.42);border-radius:18px;padding:32px 30px;}
-  .horn .h{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;font-weight:800;color:#F87171;margin-bottom:12px;}
-  .horn h3{color:#fff;font-size:23px;margin-bottom:10px;letter-spacing:-.5px;}
-  .horn p{margin:0;color:rgba(255,255,255,.72);font-size:16.5px;}
-  .deadlock{
-    margin-top:44px;text-align:center;font-size:clamp(18px,2.5vw,25px);
-    font-weight:800;letter-spacing:-.5px;line-height:1.5;color:rgba(255,255,255,.8);
-  }
-  .deadlock b{color:var(--amber);display:block;margin-top:8px;}
-
-  /* ============ pillars ============ */
-  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:48px;}
-  .pillar{
-    background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;
-    box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
-  }
-  .pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
-  .pillar .ico{
-    width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,var(--amber),var(--orange));margin-bottom:20px;
-  }
-  .pillar .ico svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-  .pillar h3{font-size:26px;letter-spacing:-.8px;color:var(--ink);margin-bottom:6px;}
-  .pillar .by{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
-  .pillar p{margin:0;color:var(--body);font-size:16px;line-height:1.6;}
-
-  /* ============ flow ============ */
-  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;align-items:stretch;}
-  @media(max-width:1000px){.flow{grid-template-columns:1fr 1fr;}}
-  @media(max-width:620px){.flow{grid-template-columns:1fr;}}
-  .fstep{position:relative;padding:0 26px 0 0;}
-  .fstep:last-child{padding-right:0;}
-  .fstep .inner{
-    background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;height:100%;
-    box-shadow:var(--shadow);
-  }
-  .fstep .arrow{
-    position:absolute;right:2px;top:52px;width:22px;height:22px;color:var(--orange);opacity:.55;
-  }
-  .fstep:last-child .arrow{display:none;}
-  @media(max-width:1000px){.fstep{padding-right:0;margin-bottom:16px;}.fstep .arrow{display:none;}}
-  .fstep .n{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:30px;height:30px;border-radius:9px;background:var(--cream-2);
-    color:var(--orange-deep);font-weight:900;font-size:14px;margin-bottom:16px;
-  }
-  .fstep h3{font-size:21px;letter-spacing:-.5px;margin-bottom:8px;}
-  .fstep p{margin:0;color:var(--body);font-size:15.5px;line-height:1.55;}
-
-  /* ============ timeline ============ */
-  .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:48px;}
-  .yr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow);}
-  .yr.hot{background:linear-gradient(170deg,var(--cream-2),#fff);border:2px solid var(--orange);box-shadow:0 14px 34px rgba(232,130,12,.16);}
-  .yr .y{font-size:25px;font-weight:900;color:var(--muted);letter-spacing:-1px;margin-bottom:12px;white-space:nowrap;}
-  .yr.hot .y{color:var(--orange-deep);}
-  .yr ul{margin:0;padding-left:17px;}
-  .yr li{font-size:14.5px;line-height:1.65;color:var(--body);}
-  .yr li.star{list-style:none;margin-left:-17px;font-weight:800;color:var(--orange-deep);}
-  .yr li.star::before{content:"★ ";color:var(--orange);}
-
-  /* ============ team ============ */
-  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 44px;margin-top:44px;}
-  .person{padding:18px 0;border-bottom:1px solid var(--line);}
-  .person .nm{font-weight:800;font-size:18.5px;color:var(--ink);letter-spacing:-.3px;}
-  .person .nm .role{color:var(--orange);font-weight:700;font-size:15px;}
-  .person .rl{font-size:15px;color:var(--muted);}
-
-  /* ============ pilot ============ */
-  .pilot{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;}
-  @media(max-width:820px){.pilot{grid-template-columns:1fr;}}
-  .pcol{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 32px;box-shadow:var(--shadow);}
-  .pcol.get{background:linear-gradient(170deg,var(--cream-2),#fff);border:2px solid var(--orange);}
-  .pcol .t{font-size:12.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;}
-  .pcol h3{font-size:27px;letter-spacing:-.8px;margin-bottom:20px;}
-  .pcol ul{margin:0;padding:0;list-style:none;}
-  .pcol li{font-size:16.5px;color:var(--body);padding:11px 0 11px 30px;position:relative;line-height:1.5;border-top:1px solid var(--line);}
-  .pcol li:first-child{border-top:none;}
-  .pcol li::before{position:absolute;left:0;font-weight:900;color:var(--orange);}
-  .pcol.give li::before{content:"›";font-size:20px;line-height:1.2;}
-  .pcol.get li::before{content:"✓";}
-
-  /* ============ zkp ============ */
-  .zkpfig{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-lg);}
-
-  /* ============ cta ============ */
-  .cta{background:linear-gradient(135deg,#F5B642 0%,#E8820C 52%,#C2410C 100%);color:#fff;padding:112px 0;text-align:center;}
-  .cta .brandline{font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:-2px;line-height:1;margin:0 0 10px;}
-  .cta .tag{font-size:clamp(18px,2.6vw,24px);font-weight:800;color:#FFF3D9;margin:0 0 44px;}
-  .cta h2{color:#fff;font-size:clamp(30px,4.8vw,50px);letter-spacing:-1.6px;margin:0 auto 40px;max-width:16ch;}
-  .cta .btnrow{justify-content:center;}
-  .cta .btn-primary{background:var(--ink);box-shadow:0 10px 30px rgba(20,24,31,.28);}
-  .cta .btn-primary:hover{background:#0b0e13;}
-  .signoff{margin-top:56px;font-size:16.5px;color:#FFF3D9;line-height:1.8;}
-  .signoff b{color:#fff;font-size:18.5px;}
-  .signoff a{color:#fff;}
-
-  footer{background:var(--ink);color:#8B94A3;padding:44px 0;font-size:14.5px;}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;}
-  footer .fb{font-weight:900;color:#fff;font-size:19px;letter-spacing:-.5px;}
-  footer a{color:#C6CCD6;text-decoration:none;}
-  footer a:hover{color:var(--amber);}
-
-  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
-  .rv.in{opacity:1;transform:none;}
-  @media(prefers-reduced-motion:reduce){
-    .rv{opacity:1;transform:none;transition:none;}
-    html{scroll-behavior:auto;}
-    .badge .pulse{animation:none;}
-  }
-</style>
-<noscript><style>.rv{opacity:1;transform:none;}</style></noscript>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanesh — EU Digital Product Passport Compliance Infrastructure</title>
+  <meta name="description" content="Embedded EU Digital Product Passport compliance infrastructure for batteries and textiles. Ingest without ERP overhauls, prove compliance without exposing trade secrets, and bind directly to physical carriers." />
+  <meta name="theme-color" content="#0B0B0A" />
+  <meta property="og:title" content="Kanesh — Verify everything. Reveal nothing." />
+  <meta property="og:description" content="Embedded EU DPP compliance infrastructure for batteries (2027) and textiles (2028–29). Direct EU DPP Registry testing, eIDAS QTSP sealing, and privacy-preserving verification." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0B0A'/><path d='M9 8v16M9 16l8-8M13 13l10 11' stroke='%23F6F5F1' stroke-width='2.6' stroke-linecap='square' fill='none'/><circle cx='23' cy='9' r='2.5' fill='%232DD4BF'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="dot"></span>Kanesh</a>
-    <div class="navlinks">
-      <a href="#dpp">What is a DPP</a>
-      <a href="#deadline">Timeline</a>
-      <a href="#problem">Your problem</a>
-      <a href="#solution">Solution</a>
-      <a href="#how">How it works</a>
-      <a href="#team">Team</a>
-    </div>
-    <a class="navcta" href="#pilot">Start a Pilot</a>
-  </div>
-</nav>
-
-<!-- ===================== HERO / COVER ===================== -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="badge"><span class="pulse"></span>EU ESPR · Textiles 2028–29</div>
-    <div class="kicker">Privacy-preserving Digital Product Passports</div>
-    <h1>Verify everything.<br /><span class="grad">Reveal nothing.</span></h1>
-    <p class="sub">Comply with the EU Digital Product Passport — without exposing your secrets.</p>
-    <div class="btnrow">
-      <a class="btn btn-primary" href="#pilot">Start a Pilot</a>
-      <a class="btn btn-ghost" href="#how">See how it works</a>
-    </div>
-    <div class="hero-meta">
-      <div class="stat"><div class="n" id="days">—</div><div class="l">days until 2028</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">changes to your existing systems</div></div>
-      <div class="stat"><div class="n">&gt;70%</div><div class="l">of the world's functional fabric<br />is made where we operate</div></div>
-    </div>
-    <div class="by">Ian Lin (林冠辰) · Founder &amp; CEO</div>
-  </div>
-</section>
-
-<!-- ===================== WHAT IS A DPP ===================== -->
-<section class="sec" id="dpp">
-  <div class="wrap">
-    <div class="split">
-      <div class="rv">
-        <div class="eyebrow">Background</div>
-        <h2>What is Digital Product Passport?</h2>
-        <p class="lead">A DPP is a verifiable digital record attached to a physical product — scan it, and you see what it's made of, where it came from, and its environmental footprint.</p>
-        <div class="note">Under the EU's ESPR, the DPP becomes mandatory in the years ahead — <b>the regulation, not a nice-to-have.</b></div>
-      </div>
-      <div class="shot rv"><img src="images/DPP.png" alt="Examples of the data in a digital product passport" loading="lazy" /></div>
+  <!-- ===================== TOP ANNOUNCEMENT STRIP ===================== -->
+  <div class="top-strip">
+    <div class="wrap">
+      <span class="strip-pill" data-i18n="strip.pill">EU REGISTRY ACC · TESTING</span>
+      <span data-i18n="strip.text">Active integration with the official EU DPP Registry testing environment &amp; eIDAS QTSP signing.</span>
+      <a class="strip-link" href="#embedded" data-i18n="strip.cta">Inspect the API &rarr;</a>
     </div>
   </div>
-</section>
 
-<!-- ===================== TIMELINE ===================== -->
-<section class="sec alt" id="deadline">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Your deadline</div>
-      <h2>DPP timeline</h2>
-    </div>
-    <div class="tl rv">
-      <div class="yr">
-        <div class="y">2027</div>
-        <ul><li>Batteries</li></ul>
-      </div>
-      <div class="yr hot">
-        <div class="y">2028–29</div>
-        <ul>
-          <li>Iron &amp; Steel</li>
-          <li class="star">Textiles — our entry point</li>
-          <li>Tyres</li>
-          <li>Aluminium</li>
-        </ul>
-      </div>
-      <div class="yr">
-        <div class="y">2029</div>
-        <ul><li>Detergents</li><li>Packaging (PPWR)</li></ul>
-      </div>
-      <div class="yr">
-        <div class="y">2029–30</div>
-        <ul><li>Furniture</li><li>Construction products incl. cement (CPR)</li></ul>
-      </div>
-      <div class="yr">
-        <div class="y">2030</div>
-        <ul><li>Toys</li><li>Mattresses (indicative)</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- ===================== STICKY NAVIGATION ===================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Kanesh Home">
+        <!-- Modular placeholder mark — easy to replace once final brand logo is ready -->
+        <span class="brand-mark" id="kanesh-logo-placeholder" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="#0B0B0A" />
+            <path d="M8.5 7.5V20.5M8.5 14.5L16.5 7.5M12.2 11.4L19.8 20.5" stroke="#F6F5F1" stroke-width="2.1" stroke-linecap="square" />
+            <circle cx="20.2" cy="8.2" r="2.2" fill="#2DD4BF" />
+          </svg>
+        </span>
+        <span>Kanesh</span>
+        <span class="brand-sub" data-i18n="nav.sub">DPP Infrastructure</span>
+      </a>
 
-<!-- ===================== PROBLEM ===================== -->
-<section class="sec dark" id="problem">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Your problem</div>
-      <h2>No Digital Passport,<br />No EU Market.</h2>
-      <p class="lead">Every product sold into the EU will need a verifiable Digital Product Passport — materials, origin, footprint, stitched across dozens of suppliers.</p>
-    </div>
-    <div class="horns rv">
-      <div class="horn">
-        <div class="h">If you make the product</div>
-        <h3>The factory</h3>
-        <p>Your buyers will demand full supply-chain data — your suppliers, your costs, your processes.</p>
-      </div>
-      <div class="horn">
-        <div class="h">If you sell the product</div>
-        <h3>The brand</h3>
-        <p>The compliance liability is yours. But your suppliers won't hand over the data — so you're left guaranteeing claims you can't verify.</p>
-      </div>
-    </div>
-    <p class="deadlock rv">Factories can't comply without leaking. Brands can't comply without the leak.<b>Someone has to break the deadlock.</b></p>
-  </div>
-</section>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem" data-i18n="nav.problem">Why DPP Stalls</a>
+        <a href="#walkthrough" data-i18n="nav.how">How It Works</a>
+        <a href="#embedded" data-i18n="nav.api">Embedded API</a>
+        <a href="#industries" data-i18n="nav.industries">Batteries &amp; Textiles</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a class="btn btn-dark mobile-nav-cta" href="#pilot" data-i18n="nav.cta">Start a Pilot</a>
+      </nav>
 
-<!-- ===================== SOLUTION ===================== -->
-<section class="sec" id="solution">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Our solution</div>
-      <h2>Prove compliance — without handing over your data.</h2>
-    </div>
-    <div class="pillars rv">
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Immutable</h3>
-        <div class="by">Secured by blockchain</div>
-        <p>Once recorded, your passport data can't be altered — not by your buyers, not by us.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg></div>
-        <h3>Private</h3>
-        <div class="by">Powered by zero-knowledge proofs</div>
-        <p>Your suppliers, costs, and processes never leave your hands.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3.5v5c0 5-3.4 8.4-8 9.5-4.6-1.1-8-4.5-8-9.5v-5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Verifiable</h3>
-        <div class="by">Powered by zero-knowledge proofs</div>
-        <p>Brands, auditors, and regulators can confirm every claim — without seeing the data behind it.</p>
-      </div>
-    </div>
-    <div class="note rv">Both technologies are backed by formal academic proofs — <b>and packaged so you never have to think about them.</b></div>
-  </div>
-</section>
-
-<!-- ===================== HOW IT WORKS ===================== -->
-<section class="sec alt" id="how">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">How it works</div>
-      <h2>Four steps. No new infrastructure.</h2>
-    </div>
-    <div class="flow rv">
-      <div class="fstep">
-        <div class="inner">
-          <div class="n">1</div>
-          <h3>Input</h3>
-          <p>The factory places its data in a secure workspace — visible to no one else.</p>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh-TW">繁中</button>
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a class="btn btn-dark" href="#pilot" data-i18n="nav.cta">Start a Pilot</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </div>
-      <div class="fstep">
-        <div class="inner">
-          <div class="n">2</div>
-          <h3>Process</h3>
-          <p>Our agent formats the data into the DPP schema — and encrypts anything you choose to keep private.</p>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO + INTERACTIVE PROVENANCE CONSOLE ===================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">EU ESPR · Batteries (Feb 2027) &amp; Textiles (2028–29)</span>
+          </div>
+          <h1>
+            <span data-i18n="hero.h1a">Compliance infrastructure for the physical world.</span><br />
+            <span class="serif-accent" data-i18n="hero.h1b">Verify everything. Reveal nothing.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero.sub">
+            The embedded EU Digital Product Passport engine for battery and textile supply chains. Collect multi-tier factory data without ERP overhauls, prove regulatory compliance without exposing suppliers or recipes, and bind passports straight into physical labels and RFID carriers.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-dark btn-lg" href="#pilot" data-i18n="hero.ctaPrimary">Start a Pilot &rarr;</a>
+            <a class="btn btn-outline btn-lg" href="#embedded" data-i18n="hero.ctaSecondary">Explore Embedded API</a>
+          </div>
+          <div class="hero-micro">
+            <span data-i18n="hero.m1">0 ERP replacements</span>
+            <span>&middot;</span>
+            <span data-i18n="hero.m2">3-Tier Disclosure + ZKP</span>
+            <span>&middot;</span>
+            <span data-i18n="hero.m3">EU DPP Registry (ACC) &amp; eIDAS QTSP</span>
+          </div>
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="fstep">
-        <div class="inner">
-          <div class="n">3</div>
-          <h3>Upload</h3>
-          <p>The DPP is published with cryptographic guarantees: tamper-proof, and even the hidden parts stay verifiable.</p>
+
+        <!-- Operon-inspired Dark Provenance & Compliance Console -->
+        <div class="console-shell" aria-label="Interactive EU DPP pipeline preview">
+          <div class="console-topbar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-title">
+              <span data-i18n="console.title">KANESH PROTOCOL ENGINE · MULTI-TIER PROVENANCE PIPELINE</span>
+            </div>
+            <div class="status-chip">
+              <span class="pulse-dot"></span>
+              <span data-i18n="console.status">EU REGISTRY ACC · CONNECTED</span>
+            </div>
+          </div>
+
+          <div class="console-grid">
+            <!-- Left column: Raw Factory Sources -->
+            <div class="console-col">
+              <div class="col-label">
+                <span data-i18n="console.colSources">Ingested Sources</span>
+                <span>04</span>
+              </div>
+              <div class="source-list" id="consoleSources">
+                <div class="source-item active" data-step-match="0">
+                  <div class="s-name"><span>cell_bom_27.xlsx</span><span class="s-tag">EXCEL</span></div>
+                  <div class="s-meta" data-i18n="console.src1">Tier-2 cathode &amp; cell lot records</div>
+                </div>
+                <div class="source-item active" data-step-match="0">
+                  <div class="s-name"><span>dye_finish_spec.pdf</span><span class="s-tag">PDF</span></div>
+                  <div class="s-meta" data-i18n="console.src2">Mill chemical &amp; recycled fiber ratio</div>
+                </div>
+                <div class="source-item" data-step-match="1">
+                  <div class="s-name"><span>reach_zk_witness.json</span><span class="s-tag">ZKP</span></div>
+                  <div class="s-meta" data-i18n="console.src3">Private supplier &amp; formulation proof</div>
+                </div>
+                <div class="source-item" data-step-match="2">
+                  <div class="s-name"><span>label_print_queue.api</span><span class="s-tag">API</span></div>
+                  <div class="s-meta" data-i18n="console.src4">GS1 Digital Link / RFID carrier batch</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center column: Interactive Provenance Node Graph -->
+            <div class="console-col graph-stage">
+              <div class="col-label">
+                <span data-i18n="console.colGraph">Provenance &amp; Privacy Graph</span>
+                <span id="consoleGranularity">MODEL / BATCH / ITEM</span>
+              </div>
+
+              <svg class="graph-svg" viewBox="0 0 600 245" role="img" aria-label="Multi-tier supply chain to EU DPP Registry diagram">
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1L10 5L0 9z" fill="#5B8CFF" />
+                  </marker>
+                  <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1L10 5L0 9z" fill="#2DD4BF" />
+                  </marker>
+                </defs>
+
+                <!-- Connectors -->
+                <path d="M164 62 C202 62, 202 112, 232 112" stroke="#5B8CFF" stroke-opacity="0.55" stroke-width="1.5" fill="none" marker-end="url(#arrowBlue)" />
+                <path d="M164 176 C202 176, 202 128, 232 128" stroke="#5B8CFF" stroke-opacity="0.55" stroke-width="1.5" fill="none" marker-end="url(#arrowBlue)" />
+                <path d="M376 120 L424 72" stroke="#2DD4BF" stroke-opacity="0.7" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)" />
+                <path d="M376 120 L424 168" stroke="#2DD4BF" stroke-opacity="0.7" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)" />
+
+                <!-- Tier-2 Node -->
+                <g class="graph-node lit" id="gNode1">
+                  <rect x="14" y="30" width="150" height="64" rx="10" fill="#171716" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                  <text x="28" y="52" fill="#8C8981" font-family="IBM Plex Mono, monospace" font-size="9.5">TIER-2 · BATCH</text>
+                  <text x="28" y="71" fill="#F5F4F0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" id="svgNode1">Raw Material / Cell</text>
+                  <text x="28" y="85" fill="#5B8CFF" font-family="IBM Plex Mono, monospace" font-size="9.5">Excel · PDF · Manual</text>
+                </g>
+
+                <!-- Tier-1 Node -->
+                <g class="graph-node lit" id="gNode2">
+                  <rect x="14" y="144" width="150" height="64" rx="10" fill="#171716" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                  <text x="28" y="166" fill="#8C8981" font-family="IBM Plex Mono, monospace" font-size="9.5">TIER-1 · ITEM / SKU</text>
+                  <text x="28" y="185" fill="#F5F4F0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" id="svgNode2">Pack / Garment Mill</text>
+                  <text x="28" y="199" fill="#5B8CFF" font-family="IBM Plex Mono, monospace" font-size="9.5">Zero ERP Overhaul</text>
+                </g>
+
+                <!-- Kanesh Engine Node -->
+                <g class="graph-node" id="gNode3">
+                  <rect x="234" y="74" width="142" height="92" rx="12" fill="#171716" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" />
+                  <text x="248" y="96" fill="#2DD4BF" font-family="IBM Plex Mono, monospace" font-size="9.5">KANESH VAULT</text>
+                  <text x="248" y="116" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Schema + ZKP</text>
+                  <text x="248" y="134" fill="#A8A59E" font-family="IBM Plex Mono, monospace" font-size="9.5">EN 18216 Validated</text>
+                  <text x="248" y="150" fill="#A8A59E" font-family="IBM Plex Mono, monospace" font-size="9.5">3-Tier RBAC Active</text>
+                </g>
+
+                <!-- EU DPP Registry Node -->
+                <g class="graph-node" id="gNode4">
+                  <rect x="426" y="34" width="160" height="66" rx="10" fill="#171716" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                  <text x="440" y="55" fill="#2DD4BF" font-family="IBM Plex Mono, monospace" font-size="9.5">EU REGISTRY · QTSP</text>
+                  <text x="440" y="74" fill="#F5F4F0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Official Registration</text>
+                  <text x="440" y="88" fill="#8C8981" font-family="IBM Plex Mono, monospace" font-size="9.5">eIDAS QES / PAdES</text>
+                </g>
+
+                <!-- Physical Carrier Node -->
+                <g class="graph-node" id="gNode5">
+                  <rect x="426" y="138" width="160" height="66" rx="10" fill="#171716" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                  <text x="440" y="159" fill="#5B8CFF" font-family="IBM Plex Mono, monospace" font-size="9.5">DATA CARRIER API</text>
+                  <text x="440" y="178" fill="#F5F4F0" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">QR · RFID · NFC</text>
+                  <text x="440" y="192" fill="#8C8981" font-family="IBM Plex Mono, monospace" font-size="9.5">Wash Label / Pack ID</text>
+                </g>
+              </svg>
+
+              <div class="graph-caption">
+                <span id="consoleCaption">Step 01 · Heterogeneous factory files normalized into EU schema without changing existing ERPs.</span>
+                <span class="mono" style="color:var(--teal-bright);white-space:nowrap;" id="consoleMetric">4 sources &rarr; 1 JSON-LD</span>
+              </div>
+            </div>
+
+            <!-- Right column: Live Protocol Telemetry -->
+            <div class="console-col">
+              <div class="col-label">
+                <span data-i18n="console.colTel">Verification Output</span>
+                <span>LIVE</span>
+              </div>
+              <div class="telemetry-stack" id="consoleTelemetry">
+                <div class="tel-card">
+                  <div class="k">SCHEMA &amp; SPEC ID</div>
+                  <div class="v ok" id="telSchema">EN 18216 · Validated</div>
+                </div>
+                <div class="tel-card">
+                  <div class="k">DISCLOSURE SHIELD</div>
+                  <div class="v blue" id="telShield">Tier-2 Suppliers Redacted (ZKP)</div>
+                </div>
+                <div class="tel-card">
+                  <div class="k">QTSP SEAL / REGISTRY</div>
+                  <div class="v" id="telSeal">eIDAS PAdES · ACC 200 OK</div>
+                </div>
+                <div class="tel-card">
+                  <div class="k">RESOLVED URI</div>
+                  <div class="v" id="telUri">id.kanesh.io/01/04710082/10/B27</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 01 / 02 / 03 Stepper -->
+          <div class="console-stepper" role="tablist" aria-label="Pipeline stages">
+            <button type="button" class="step-tab active" data-console-step="0" role="tab" aria-selected="true">
+              <span class="st-num">01 · INGESTION</span>
+              <span class="st-title" data-i18n="console.st1t">Overlay factory collection</span>
+              <span class="st-desc" data-i18n="console.st1d">Excel, PDF, manual web upload, or API—zero ERP rip-and-replace.</span>
+            </button>
+            <button type="button" class="step-tab" data-console-step="1" role="tab" aria-selected="false">
+              <span class="st-num">02 · PRIVACY &amp; RBAC</span>
+              <span class="st-title" data-i18n="console.st2t">Prove compliance, hide secrets</span>
+              <span class="st-desc" data-i18n="console.st2d">3-tier EU disclosure + ZKP prevents supplier leaks and disintermediation.</span>
+            </button>
+            <button type="button" class="step-tab" data-console-step="2" role="tab" aria-selected="false">
+              <span class="st-num">03 · PROTOCOL &amp; CARRIER</span>
+              <span class="st-title" data-i18n="console.st3t">Seal, register &amp; bind label</span>
+              <span class="st-desc" data-i18n="console.st3d">QTSP signature, direct EU Registry sync, and live QR/RFID carrier binding.</span>
+            </button>
+          </div>
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
-      <div class="fstep">
-        <div class="inner">
-          <div class="n">4</div>
-          <h3>Verify</h3>
-          <p>EU authorities verify the passport directly; consumers scan a QR code to see its public information.</p>
+    </section>
+
+    <!-- ===================== SECTION 2: THE PROBLEM (OPERON 5-CARD GRID) ===================== -->
+    <section class="sec" id="problem">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="eyebrow" data-i18n="prob.eyebrow">Why Supply Chains Stall</div>
+          <h2 data-i18n="prob.title">The bottleneck is never the QR code.<br />It is trustworthy factory data.</h2>
+          <p class="lead" data-i18n="prob.lead">Most DPP vendors sell brand-facing marketing pages or bloated ERP modules. Neither survives the reality of Asian multi-tier manufacturing.</p>
+        </div>
+
+        <div class="problem-grid rv">
+          <!-- Card 1: ERP Friction -->
+          <article class="prob-card">
+            <div class="mini-artifact">
+              <div style="display:flex;justify-content:space-between;color:var(--ink-muted);"><span>LEGACY ERP</span><span>v4.2</span></div>
+              <div class="mini-bar"><span style="width:24%;background:var(--danger);"></span></div>
+              <div class="mini-badge-err">&times; 12-mo ERP migration</div>
+              <div class="mini-badge-ok">&#10003; Kanesh overlay: Day 1</div>
+            </div>
+            <div>
+              <h3 data-i18n="prob.c1t">ERP rip-and-replace</h3>
+              <p data-i18n="prob.c1d">Factories cannot pause production to retrain staff on rigid European ERP suites. Compliance has to meet existing workflows.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Trade Secret Leakage -->
+          <article class="prob-card">
+            <div class="mini-artifact">
+              <div>sub_mill: <span class="mini-redact">TAICHUNG-09</span></div>
+              <div>dye_cost: <span class="mini-redact">$1.84 / yd</span></div>
+              <div class="mini-badge-ok">&#10003; REACH_PFAS: ZK-PROVEN</div>
+            </div>
+            <div>
+              <h3 data-i18n="prob.c2t">Fear of disintermediation</h3>
+              <p data-i18n="prob.c2d">Suppliers refuse to share raw BOMs and Tier-2 names because exposing cost structures invites bypassing and price squeezing.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Multi-tier Fragmentation -->
+          <article class="prob-card">
+            <div class="mini-artifact">
+              <div>Tier-3: Yarn / Cathode <span style="color:var(--cobalt);">[Batch]</span></div>
+              <div>Tier-2: Dye / Cell <span style="color:var(--cobalt);">[Batch]</span></div>
+              <div>Tier-1: Garment / Pack <span style="color:var(--teal);">[Item]</span></div>
+            </div>
+            <div>
+              <h3 data-i18n="prob.c3t">Multi-tier granularity gap</h3>
+              <p data-i18n="prob.c3d">No single factory holds the complete passport. Model, batch, and item data must stitch cleanly across independent tiers.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Audit Fatigue -->
+          <article class="prob-card">
+            <div class="mini-artifact">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span style="padding:2px 6px;background:var(--paper-2);border-radius:4px;">EU DPP</span>
+                <span style="padding:2px 6px;background:var(--paper-2);border-radius:4px;">CBAM</span>
+                <span style="padding:2px 6px;background:var(--paper-2);border-radius:4px;">GRS</span>
+                <span style="padding:2px 6px;background:var(--paper-2);border-radius:4px;">OEKO-TEX</span>
+              </div>
+              <div style="color:var(--ink-muted);margin-top:4px;">Same data &rarr; re-entered 4&times;</div>
+            </div>
+            <div>
+              <h3 data-i18n="prob.c4t">Audit fatigue</h3>
+              <p data-i18n="prob.c4d">Manufacturers already submit overlapping spreadsheets for ESG, carbon, and certifications. Siloed tools multiply labor.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Fake QR Pages -->
+          <article class="prob-card">
+            <div class="mini-artifact">
+              <div class="mini-badge-err">403 · Static QR Webpage</div>
+              <div style="color:var(--ink-muted);">Missing QTSP / Registry ID</div>
+              <div class="mini-badge-ok">200 · EU Registry ACC</div>
+            </div>
+            <div>
+              <h3 data-i18n="prob.c5t">Marketing QR vs. EU law</h3>
+              <p data-i18n="prob.c5d">Static storytelling pages fail customs checks. Legal DPPs demand JSON Schema validation, QTSP signatures, and Registry sync.</p>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-    <div class="note rv">Works alongside your existing systems — data in, passport out. <b>No ERP overhaul, no process redesign.</b></div>
-  </div>
-</section>
+    </section>
 
-<!-- ===================== WHY US ===================== -->
-<section class="sec" id="why">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Why us</div>
-      <h2>The rare team where cryptography meets the factory floor.</h2>
-    </div>
-    <div class="grid-3 rv">
-      <div class="box">
-        <div class="kicker">Research</div>
-        <h3>Research-grade cryptography</h3>
-        <p>Spun out of the NTU CSIE blockchain lab, advised by Prof. Shih-Wei Liao — Google Founder's Award, Taiwan's blockchain pioneer.</p>
+    <!-- ===================== SECTION 3: INTERACTIVE PRODUCT WALKTHROUGH (WATCH PATTERN) ===================== -->
+    <section class="sec sec-paper" id="walkthrough">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="eyebrow" data-i18n="walk.eyebrow">How Kanesh Works</div>
+          <h2 data-i18n="walk.title">From messy factory inputs to EU-verified passports.</h2>
+          <p class="lead" data-i18n="walk.lead">Three architectural layers designed for real factory floors, cryptographic confidentiality, and direct European protocol compliance.</p>
+        </div>
+
+        <div class="walkthrough-grid rv">
+          <!-- Left clickable 01 / 02 / 03 cards -->
+          <div class="walk-steps" role="tablist" aria-label="Product walkthrough steps">
+            <button type="button" class="walk-card active" data-walk-step="0" role="tab" aria-selected="true">
+              <div class="walk-head">
+                <span class="walk-num">01 · ZERO-FRICTION OVERLAY</span>
+                <span class="walk-check">&#10003;</span>
+              </div>
+              <h3 data-i18n="walk.s1t">Ingest from every supplier tier—as they are</h3>
+              <p data-i18n="walk.s1d">Supports single exporters, multi-tier manual web forms, Excel/PDF extraction, and automated ERP webhooks. Each factory submits only its segment; Kanesh stitches Model, Batch, and Item records automatically.</p>
+            </button>
+
+            <button type="button" class="walk-card" data-walk-step="1" role="tab" aria-selected="false">
+              <div class="walk-head">
+                <span class="walk-num">02 · 3-TIER DISCLOSURE + ZKP</span>
+                <span class="walk-check">&#10003;</span>
+              </div>
+              <h3 data-i18n="walk.s2t">Selective disclosure that blocks supplier leaks</h3>
+              <p data-i18n="walk.s2d">Enforces EU JRC three-tier access control (Public, Legitimate Interest, Authorities) backed by zero-knowledge proofs—verifying chemical and recycled-content thresholds without revealing formulations or Tier-2 margins.</p>
+            </button>
+
+            <button type="button" class="walk-card" data-walk-step="2" role="tab" aria-selected="false">
+              <div class="walk-head">
+                <span class="walk-num">03 · EU REGISTRY &amp; QTSP SEALING</span>
+                <span class="walk-check">&#10003;</span>
+              </div>
+              <h3 data-i18n="walk.s3t">Protocol-native sealing and Registry registration</h3>
+              <p data-i18n="walk.s3d">Validates payloads against official EU JSON Schemas &amp; contentSpecificationIds, signs with eIDAS QTSP (QES/PAdES), registers unique identifiers in the EU DPP Registry, and serves access-controlled endpoints via our Resource Server.</p>
+            </button>
+          </div>
+
+          <!-- Right dark interactive visualization panel -->
+          <div class="walk-stage">
+            <div class="walk-stage-top">
+              <span class="walk-stage-label" id="walkStageLabel">LIVE 3-TIER DISCLOSURE INSPECTOR</span>
+              <div class="tier-tabs" id="tierTabs" role="group" aria-label="Disclosure role viewer">
+                <button type="button" class="tier-btn active" data-tier="public" data-i18n="tier.public">Public</button>
+                <button type="button" class="tier-btn" data-tier="legitimate" data-i18n="tier.legit">Legitimate Interest</button>
+                <button type="button" class="tier-btn" data-tier="authorities" data-i18n="tier.auth">EU Authorities</button>
+              </div>
+            </div>
+
+            <div class="walk-viewport" id="walkViewport">
+              <!-- Populated dynamically by app.js based on active step + disclosure tier -->
+            </div>
+
+            <div class="walk-stage-foot">
+              <span id="walkFootLeft">Role-based access · OAuth 2.0 + JWT + ZKP</span>
+              <span style="color:var(--teal-bright);" id="walkFootRight">Zero raw trade-secret exposure</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="box">
-        <div class="kicker">Security</div>
-        <h3>Security you can audit</h3>
-        <p>Our engineers build and secure production systems in industry today. Your data is handled to professional security standards.</p>
+    </section>
+
+    <!-- ===================== SECTION 4: EMBEDDED COMPLIANCE API & PHYSICAL CARRIERS ===================== -->
+    <section class="sec" id="embedded">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="eyebrow" data-i18n="api.eyebrow">Beyond Traditional SaaS · Embedded Infrastructure</div>
+          <h2 data-i18n="api.title">The compliance API embedded inside labels, RFID carriers, and legacy ERPs.</h2>
+          <p class="lead" data-i18n="api.lead">Instead of forcing every factory onto another subscription dashboard, Kanesh operates as usage-based infrastructure—turning existing physical carriers and software platforms into instant EU-compliant passport issuers.</p>
+        </div>
+
+        <div class="embedded-wrap rv">
+          <!-- Left: 3 Embedded Integration Channels -->
+          <div class="channel-tabs" role="tablist" aria-label="Embedded integration channels">
+            <button type="button" class="channel-card active" data-channel="carrier" role="tab" aria-selected="true">
+              <div class="channel-meta">
+                <span data-i18n="api.ch1Tag">01 · PHYSICAL CARRIERS</span>
+                <span>PAY-PER-MINT</span>
+              </div>
+              <h3 data-i18n="api.ch1Title">Wash Labels, Hangtags &amp; RFID / NFC Converters</h3>
+              <p data-i18n="api.ch1Desc">Drop Kanesh into print-queue pipelines. Every woven care label, battery laser-mark, or NFC inlay minted automatically receives a registered GS1 Digital Link, QTSP seal, and hosted 3-tier endpoint.</p>
+            </button>
+
+            <button type="button" class="channel-card" data-channel="erp" role="tab" aria-selected="false">
+              <div class="channel-meta">
+                <span data-i18n="api.ch2Tag">02 · LEGACY ERP &amp; PLM</span>
+                <span>MIDDLEWARE API</span>
+              </div>
+              <h3 data-i18n="api.ch2Title">Drop-in EU Compliance Engine for Existing ERPs</h3>
+              <p data-i18n="api.ch2Desc">Manufacturing ERP vendors do not need to hire cryptography and EU-regulation teams. Plug in our RESTful compliance layer to add instant EU DPP Registry support to decades-old factory software.</p>
+            </button>
+
+            <button type="button" class="channel-card" data-channel="trade" role="tab" aria-selected="false">
+              <div class="channel-meta">
+                <span data-i18n="api.ch3Tag">03 · TRADE &amp; SOURCING HUBS</span>
+                <span>WHITE-LABEL ENGINE</span>
+              </div>
+              <h3 data-i18n="api.ch3Title">Embedded Backend for Textile &amp; Supply-Chain Platforms</h3>
+              <p data-i18n="api.ch3Desc">Power B2B sourcing portals and trade intermediaries with a white-label multi-tier compliance spine—while partners retain brand relationships and factory communication.</p>
+            </button>
+          </div>
+
+          <!-- Right: Interactive API Terminal + Carrier Preview -->
+          <div class="api-box">
+            <div class="api-header">
+              <div class="api-endpoint">
+                <span class="http-post">POST</span>
+                <span id="apiPath">/v1/passports/carrier-batch-mint</span>
+              </div>
+              <button type="button" class="run-api-btn" id="runApiBtn" data-i18n="api.runBtn">&#9654; Simulate Mint</button>
+            </div>
+            <pre class="api-body" id="apiCode"></pre>
+            <div class="carrier-strip">
+              <div class="carrier-thumb">
+                <img src="images/textiles-carrier-macro.jpg" alt="Macro detail of an embedded RFID micro-antenna inside technical black woven fabric" loading="lazy" />
+              </div>
+              <div class="carrier-info">
+                <strong id="carrierTitle">Physical Carrier Binding · GS1 Digital Link + NFC/RFID</strong>
+                <span id="carrierDesc">Metered per-passport or per-batch issuance priced directly into label BOMs—eliminating per-seat SaaS friction.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- One Data Spine, Multi-Compliance Strip -->
+        <div class="spine-strip rv">
+          <div class="spine-item">
+            <span class="spine-tag" data-i18n="spine.t1">01 · ONE DATA SPINE</span>
+            <h4 data-i18n="spine.h1">EU DPP + Carbon Footprint / CBAM</h4>
+            <p data-i18n="spine.p1">Collect supply-chain evidence once; automatically compile EU DPP JSON-LD, product carbon footprints, and brand audit packages.</p>
+          </div>
+          <div class="spine-item">
+            <span class="spine-tag" data-i18n="spine.t2">02 · USAGE-BASED ECONOMICS</span>
+            <h4 data-i18n="spine.h2">Aligned with Production Volume</h4>
+            <p data-i18n="spine.p2">No bloated enterprise seat licenses. Price per registered batch, minted SKU, or carrier tag—scaling effortlessly from pilot to millions of units.</p>
+          </div>
+          <div class="spine-item">
+            <span class="spine-tag" data-i18n="spine.t3">03 · LONG-TERM PERSISTENCE</span>
+            <h4 data-i18n="spine.h3">Built for ESPR Backup Continuity</h4>
+            <p data-i18n="spine.p3">Open-format JSON-LD portability and cryptographically sealed snapshots architected for ESPR Article 10(4) multi-year backup mandates.</p>
+          </div>
+        </div>
       </div>
-      <div class="box">
-        <div class="kicker">Access</div>
-        <h3>Floor-level access</h3>
-        <p>Direct ties into Taiwan's manufacturing market — the beachhead where &gt;70% of the world's functional fabric is made.</p>
+    </section>
+
+    <!-- ===================== SECTION 5: TARGET INDUSTRIES (DARK MACRO GALLERY + TIMELINE) ===================== -->
+    <section class="sec sec-dark" id="industries">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="eyebrow" data-i18n="ind.eyebrow">Target Sectors · Dual Beachhead</div>
+          <h2 data-i18n="ind.title">Built first for Batteries &amp; Textiles.</h2>
+          <p class="lead" data-i18n="ind.lead">One shared compliance protocol serving Europe's two highest-urgency manufacturing mandates—from immediate 2027 battery serialization to 2028–29 multi-tier textile rollouts.</p>
+        </div>
+
+        <div class="industries-grid rv">
+          <!-- Industry 1: Batteries -->
+          <article class="ind-card">
+            <div class="ind-media">
+              <img src="images/batteries-macro.jpg" alt="Macro industrial photograph of precision lithium-ion battery pack cells and laser-welded busbars" loading="lazy" />
+            </div>
+            <div class="ind-content">
+              <div class="ind-badges">
+                <span class="ind-pill urgent" data-i18n="ind.batBadge1">MANDATORY FEB 2027</span>
+                <span class="ind-pill" data-i18n="ind.batBadge2">ITEM-LEVEL GRANULARITY</span>
+              </div>
+              <h3 data-i18n="ind.batTitle">Batteries &amp; E-Mobility</h3>
+              <p data-i18n="ind.batDesc">EV, e-bike, LMT, and industrial battery packs (>2 kWh). Item-level serialization linking cell-lot provenance, recycled cobalt/lithium shares, carbon footprint classes, and disassembly specs while shielding proprietary pack formulas.</p>
+              <div class="ind-specs">
+                <span>EU Regulation (EU) 2023/1542</span>
+                <span>&middot;</span>
+                <span>Dynamic SoH &amp; Lifecycle Updates</span>
+                <span>&middot;</span>
+                <span>Laser QR / BMS Binding</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Industry 2: Textiles -->
+          <article class="ind-card">
+            <div class="ind-media">
+              <img src="images/textiles-carrier-macro.jpg" alt="Macro photograph of dark technical woven outdoor fabric with an embedded NFC RFID micro-antenna" loading="lazy" />
+            </div>
+            <div class="ind-content">
+              <div class="ind-badges">
+                <span class="ind-pill cobalt" data-i18n="ind.texBadge1">DELEGATED ACT 2027 Q4 · 2028–29</span>
+                <span class="ind-pill" data-i18n="ind.texBadge2">MODEL / BATCH-LEVEL</span>
+              </div>
+              <h3 data-i18n="ind.texTitle">Textiles &amp; Technical Apparel</h3>
+              <p data-i18n="ind.texDesc">Functional fabrics, outdoor technical garments, and multi-tier Asian mills supplying European brands. Unifies yarn, weaving, dyeing, and assembly data—proving REACH/PFAS and recycled content without exposing sub-suppliers.</p>
+              <div class="ind-specs">
+                <span>ESPR Textiles &amp; Apparel</span>
+                <span>&middot;</span>
+                <span>Wash Label &amp; RFID Carrier API</span>
+                <span>&middot;</span>
+                <span>3-Tier Disclosure</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Horizontal ESPR Regulatory Timeline -->
+        <div class="timeline-block rv">
+          <div class="eyebrow" data-i18n="tl.eyebrow">EU Regulatory Window</div>
+          <h3 style="font-size:clamp(22px,2.6vw,30px);" data-i18n="tl.title">Prepare once during the test window—ship uninterrupted when enforcement hits.</h3>
+
+          <div class="tl-grid">
+            <div class="tl-item now">
+              <div class="tl-date">2026 Q4 (NOW)</div>
+              <h4 data-i18n="tl.s1h">EU Registry Testing</h4>
+              <p data-i18n="tl.s1p">Official DPP Registry ACC environment live. Kanesh actively verifies QTSP signing &amp; schema pipelines.</p>
+            </div>
+            <div class="tl-item now">
+              <div class="tl-date">FEB 2027</div>
+              <h4 data-i18n="tl.s2h">Batteries Mandate</h4>
+              <p data-i18n="tl.s2p">Mandatory item-level Battery Passports take legal effect across EV, e-bike, and industrial packs.</p>
+            </div>
+            <div class="tl-item focus">
+              <div class="tl-date">2027 Q4</div>
+              <h4 data-i18n="tl.s3h">Textiles Delegated Act</h4>
+              <p data-i18n="tl.s3p">European Commission finalizes textile data schemas, disclosure tiers, and physical carrier rules.</p>
+            </div>
+            <div class="tl-item focus">
+              <div class="tl-date">2028</div>
+              <h4 data-i18n="tl.s4h">18-Month Readiness Wave</h4>
+              <p data-i18n="tl.s4p">EU brands enforce supplier readiness across active catalogs and label production lines.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2029+</div>
+              <h4 data-i18n="tl.s5h">Full EU Enforcement</h4>
+              <p data-i18n="tl.s5p">No valid DPP, no EU customs clearance—expanding across steel, aluminum, electronics &amp; CBAM.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ===================== TEAM ===================== -->
-<section class="sec alt" id="team">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Who we are</div>
-      <h2>Team &amp; Advisor</h2>
-    </div>
-    <div class="people rv">
-      <div class="person"><div class="nm">Ian Lin <span class="role">· CEO</span></div><div class="rl">NTU MED → CSIE. Your point of contact from day one.</div></div>
-      <div class="person"><div class="nm">Jeff Lin <span class="role">· CTO</span></div><div class="rl">NYCU CS &amp; TUM CS. Cybersecurity engineer — leads security &amp; integration.</div></div>
-      <div class="person"><div class="nm">Poyu Lin <span class="role">· Founding Engineer</span></div><div class="rl">NTU CSIE. Product &amp; infrastructure.</div></div>
-      <div class="person"><div class="nm">Dundun Jian <span class="role">· Founding Engineer</span></div><div class="rl">NTU EE. Product &amp; infrastructure.</div></div>
-      <div class="person"><div class="nm">Prof. Shih-Wei Liao <span class="role">· Advisor</span></div><div class="rl">NTU CSIE. Google Founder's Award, Taiwan blockchain pioneer.</div></div>
-    </div>
-  </div>
-</section>
+    <!-- ===================== SECTION 6: ENGINEERING & PROTOCOL CREDIBILITY (NO INDIVIDUAL NAMES) ===================== -->
+    <section class="sec" id="credibility">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="eyebrow" data-i18n="cred.eyebrow">Why Kanesh</div>
+          <h2 data-i18n="cred.title">Engineered where production security meets European protocol standards.</h2>
+          <p class="lead" data-i18n="cred.lead">Bridging the gap between strict Brussels technical specifications and high-volume Asian manufacturing floors.</p>
+        </div>
 
-<!-- ===================== PILOT ===================== -->
-<section class="sec" id="pilot">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Getting started</div>
-      <h2>Start with one product line.</h2>
-    </div>
-    <div class="pilot rv">
-      <div class="pcol give">
-        <div class="t">You provide</div>
-        <h3>Almost nothing new.</h3>
-        <ul>
-          <li>One product line and the supply-chain data you already have</li>
-          <li>One point of contact — a few hours a week</li>
-          <li>No system changes, no upfront integration</li>
-        </ul>
+        <div class="cred-grid rv">
+          <div class="cred-item">
+            <span class="cred-num">01 · PRODUCTION SECURITY</span>
+            <h3 data-i18n="cred.c1t">Enterprise-grade security DNA</h3>
+            <p data-i18n="cred.c1d">Architected by endpoint-security and distributed-systems engineers who build and operate real-world production software—not academic prototypes.</p>
+          </div>
+          <div class="cred-item">
+            <span class="cred-num">02 · APPLIED CRYPTOGRAPHY</span>
+            <h3 data-i18n="cred.c2t">Verifiable privacy by design</h3>
+            <p data-i18n="cred.c2d">Combines role-scoped access tokens (OAuth 2.0 / JWT), tamper-evident sealing, and zero-knowledge proofs so compliance never compromises trade secrets.</p>
+          </div>
+          <div class="cred-item">
+            <span class="cred-num">03 · PROTOCOL READINESS</span>
+            <h3 data-i18n="cred.c3t">Tested directly against EU infrastructure</h3>
+            <p data-i18n="cred.c3d">Built directly against the EU DPP Registry testing environment (ACC), eIDAS QTSP qualified signatures (QES/PAdES), and emerging CEN/CENELEC standards.</p>
+          </div>
+        </div>
+
+        <div class="standards-bar rv">
+          <span class="sb-label" data-i18n="cred.stdLabel">Aligned Technical Standards &amp; Interfaces</span>
+          <div class="standards-pills">
+            <span class="std-pill">ESPR (EU) 2024/1781</span>
+            <span class="std-pill">Battery Reg (EU) 2023/1542</span>
+            <span class="std-pill">EU DPP Registry (ACC)</span>
+            <span class="std-pill">eIDAS QTSP · QES / PAdES</span>
+            <span class="std-pill">EN 18216 / JSON-LD</span>
+            <span class="std-pill">GS1 Digital Link · RFID/NFC</span>
+          </div>
+        </div>
       </div>
-      <div class="pcol get">
-        <div class="t">You get</div>
-        <h3>A passport, and a plan.</h3>
-        <ul>
-          <li>A complete, EU-ready Digital Product Passport for that line</li>
-          <li>A gap report: what data you're missing before your 2028 deadline</li>
-          <li>A roll-out blueprint for the rest of your catalog</li>
-        </ul>
+    </section>
+
+    <!-- ===================== SECTION 7: WATCH-STYLE 50/50 PILOT & API INTAKE ===================== -->
+    <section class="sec sec-paper" id="pilot">
+      <div class="wrap">
+        <div class="pilot-shell rv">
+          <!-- Left dark value & terms panel -->
+          <div class="pilot-left">
+            <div>
+              <div class="eyebrow" style="color:var(--teal-bright);" data-i18n="pilot.eyebrow">Pilot &amp; API Access</div>
+              <h2 data-i18n="pilot.title">Start with one product line—or one carrier integration.</h2>
+              <p data-i18n="pilot.desc">Validate EU DPP compliance on real production data before enforcement deadlines compress your schedule. Zero disruption to existing factory systems.</p>
+              <ul class="pilot-list">
+                <li data-i18n="pilot.b1">One battery SKU, textile line, or label print queue to start</li>
+                <li data-i18n="pilot.b2">Live registration test against the EU DPP Registry (ACC) sandbox</li>
+                <li data-i18n="pilot.b3">Compliance data-gap report &amp; 3-tier disclosure blueprint</li>
+                <li data-i18n="pilot.b4">Your raw BOM, pricing, and sub-supplier data stay strictly under your control</li>
+              </ul>
+            </div>
+
+            <div class="pilot-direct">
+              <span data-i18n="pilot.direct">Prefer direct contact?</span>
+              <a href="mailto:info@kanesh.io">info@kanesh.io</a>
+              <span>&middot;</span>
+              <a href="https://www.linkedin.com/in/chia-fu-lin-b18189280" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Right crisp white intake form -->
+          <div class="pilot-right">
+            <form class="form-grid" id="pilotForm">
+              <div class="field">
+                <label for="fEmail" data-i18n="form.emailLabel">Work email *</label>
+                <input id="fEmail" name="email" type="email" required placeholder="name@company.com" />
+              </div>
+
+              <div class="field">
+                <label for="fCompany" data-i18n="form.companyLabel">Company / Organization *</label>
+                <input id="fCompany" name="company" type="text" required placeholder="e.g., Pacific Technical Mills / VoltPack" />
+              </div>
+
+              <div class="field">
+                <label for="fSector" data-i18n="form.sectorLabel">Sector &amp; role</label>
+                <select id="fSector" name="sector">
+                  <option value="Batteries & E-Mobility Manufacturer" data-i18n="form.optBat">Batteries &amp; E-Mobility Manufacturer (2027)</option>
+                  <option value="Textiles & Apparel Factory / Exporter" data-i18n="form.optTex">Textiles &amp; Apparel Factory / Exporter (2028–29)</option>
+                  <option value="Wash Label / Hangtag / RFID Carrier Converter" data-i18n="form.optCar">Wash Label / Hangtag / RFID Carrier Converter</option>
+                  <option value="ERP / PLM / Trade Platform Vendor" data-i18n="form.optErp">ERP / PLM / Trade Platform Vendor</option>
+                  <option value="EU Brand / Importer" data-i18n="form.optBrand">EU Brand / Importer</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fTrack" data-i18n="form.trackLabel">Integration track</label>
+                <select id="fTrack" name="track">
+                  <option value="Direct Pilot (One Product Line)" data-i18n="form.trPilot">Direct Pilot (One Product Line)</option>
+                  <option value="Embedded Compliance API / Carrier Binding" data-i18n="form.trApi">Embedded Compliance API / Carrier Binding</option>
+                  <option value="EU DPP Registry Technical Architecture Review" data-i18n="form.trRev">EU DPP Registry Technical Architecture Review</option>
+                </select>
+              </div>
+
+              <button type="button" class="optional-toggle" id="optionalToggle" aria-expanded="false">
+                <span id="optPlus">+</span>
+                <span data-i18n="form.optToggle">Additional details (optional)</span>
+              </button>
+
+              <div class="optional-wrap" id="optionalWrap">
+                <div class="field">
+                  <label for="fNotes" data-i18n="form.notesLabel">Target EU deadline, annual SKU/label volume, or questions</label>
+                  <textarea id="fNotes" name="notes" rows="3" placeholder="Optional context about your products or integration goals..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-dark btn-lg" data-i18n="form.submit">Open pre-filled email &rarr;</button>
+                <button type="button" class="btn btn-outline btn-lg" id="copyInquiryBtn" data-i18n="form.copy">Copy summary</button>
+              </div>
+              <p class="form-note" id="formFeedback" data-i18n="form.note">Static zero-tracking form: launches your mail client addressed to info@kanesh.io or copies the structured brief.</p>
+            </form>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="note rv">Zero risk to your operations — <b>your data stays in your control, even during the pilot.</b></div>
-  </div>
-</section>
+    </section>
 
-<!-- ===================== ZKP APPENDIX ===================== -->
-<section class="sec alt" id="zkp">
-  <div class="wrap">
-    <div class="split">
-      <div class="rv">
-        <div class="eyebrow">Appendix</div>
-        <h2>How does a zero-knowledge proof work?</h2>
-        <p class="lead">A prover convinces a verifier that a statement is true — while revealing nothing beyond the fact that it's true.</p>
-        <div class="note">This is what lets you prove your passport is genuine <b>without handing over a single supplier name.</b></div>
+    <!-- ===================== SECTION 8: FAQ ACCORDION ===================== -->
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <div class="faq-layout rv">
+          <div>
+            <div class="eyebrow" data-i18n="faq.eyebrow">FAQ</div>
+            <h2 data-i18n="faq.title">Common questions.</h2>
+            <p class="lead" data-i18n="faq.lead">Clear answers on ERP impact, trade-secret protection, embedded API economics, and our EU Registry integration status.</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-q" aria-expanded="true">
+                <span data-i18n="faq.q1">Do factories need to replace their existing ERP or workflow?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a1">No. Kanesh works as a lightweight overlay alongside whatever your factories already use—from Excel sheets and PDF certificates to manual web uploads and automated ERP webhooks. We adapt to the factory floor rather than forcing a 12-month ERP migration.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q2">How do you prevent EU brands or competitors from seeing our sub-suppliers and recipes?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a2">We combine EU three-tier role-based disclosure (Public, Legitimate Interest, Authorities) with zero-knowledge cryptographic proofs. Brands and regulators verify that chemical limits, recycled content, or battery sourcing rules are met—while proprietary formulas, margins, and Tier-2 vendor identities stay locked.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q3">How does the Embedded Compliance API work for label/RFID makers and ERP vendors?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a3">Label converters, RFID/NFC makers, and legacy ERP vendors integrate a single REST API endpoint into their print or production queues. Whenever a batch or tag is issued, Kanesh handles EU schema validation, QTSP signing, EU Registry sync, and carrier URI generation—priced on transparent usage rather than per-seat software fees.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q4">Why not just print a normal QR code linking to a product webpage?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a4">Under EU ESPR and the Battery Regulation, a static webpage is legally non-compliant. Real DPPs require machine-readable JSON-LD matching official schemas and contentSpecificationIds, qualified electronic sealing (QTSP), official EU DPP Registry registration, granular access control, and multi-year persistence.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q5">What is Kanesh's current progress with the official EU DPP Registry?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a5">Our Economic Operator Resource Server is actively under test alongside the official EU DPP Registry testing environment (ACC), including EU Login service-account integration, eIDAS QTSP qualified signature verification (QES/PAdES), and three-tier access enforcement.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span data-i18n="faq.q6">Why focus on both Batteries (2027) and Textiles (2028–29)?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <p data-i18n="faq.a6">Both sectors share the exact same underlying compliance architecture—multi-tier provenance, schema validation, QTSP sealing, privacy shielding, and physical carrier binding—while spanning different enforcement timelines. Supporting Batteries delivers immediate 2027 compliance while Textiles builds deep multi-tier supply-chain scale into 2028–29.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="zkpfig rv"><img src="images/zkp_explain.jpg" alt="Ali Baba's cave: the classic analogy for a zero-knowledge proof" loading="lazy" /></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER + OPERON WATERMARK ===================== -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" style="color:#fff;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="6" fill="#171716" stroke="rgba(255,255,255,0.18)" />
+                <path d="M8.5 7.5V20.5M8.5 14.5L16.5 7.5M12.2 11.4L19.8 20.5" stroke="#F6F5F1" stroke-width="2.1" stroke-linecap="square" />
+                <circle cx="20.2" cy="8.2" r="2.2" fill="#2DD4BF" />
+              </svg>
+            </span>
+            <span>Kanesh</span>
+          </a>
+          <p data-i18n="footer.tag">Privacy-preserving EU Digital Product Passport infrastructure for batteries, textiles, and physical data carriers.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.col1">Platform</h5>
+          <ul>
+            <li><a href="#walkthrough" data-i18n="nav.how">How It Works</a></li>
+            <li><a href="#embedded" data-i18n="nav.api">Embedded API</a></li>
+            <li><a href="#credibility" data-i18n="footer.sec">Security &amp; Standards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.col2">Sectors</h5>
+          <ul>
+            <li><a href="#industries" data-i18n="footer.bat">Batteries &amp; E-Mobility (2027)</a></li>
+            <li><a href="#industries" data-i18n="footer.tex">Textiles &amp; Apparel (2028–29)</a></li>
+            <li><a href="#embedded" data-i18n="footer.car">Wash Labels &amp; RFID Carriers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.col3">Connect</h5>
+          <ul>
+            <li><a href="#pilot" data-i18n="nav.cta">Start a Pilot</a></li>
+            <li><a href="mailto:info@kanesh.io">info@kanesh.io</a></li>
+            <li><a href="https://www.linkedin.com/in/chia-fu-lin-b18189280" target="_blank" rel="noopener">LinkedIn &nearr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 Kanesh. All rights reserved.</span>
+        <span data-i18n="footer.disclaimer">Console telemetry &amp; API responses show illustrative EU DPP Registry (ACC) test-environment payloads.</span>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">Kanesh</div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ===================== CTA ===================== -->
-<section class="cta" id="contact">
-  <div class="wrap">
-    <p class="brandline">Kanesh</p>
-    <p class="tag">Verify everything. Reveal nothing.</p>
-    <h2>Let's run a Pilot on one product line.</h2>
-    <div class="btnrow">
-      <a class="btn btn-primary" href="mailto:gclin.ian@gmail.com?subject=Kanesh%20Pilot%20enquiry">Email us about a Pilot</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/gcman" target="_blank" rel="noopener">Connect on LinkedIn</a>
-    </div>
-    <div class="signoff">
-      <b>Ian Lin (林冠辰) · CEO &amp; Co-founder</b><br />
-      <a href="mailto:gclin.ian@gmail.com">gclin.ian@gmail.com</a> · +886-966650357 ·
-      <a href="https://www.linkedin.com/in/gcman" target="_blank" rel="noopener">linkedin.com/in/gcman</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="fb">Kanesh</div>
-      <div>Privacy-preserving Digital Product Passports</div>
-    </div>
-    <div><a href="mailto:gclin.ian@gmail.com">gclin.ian@gmail.com</a></div>
-  </div>
-</footer>
-
-<script>
-  var nav = document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('stuck', window.scrollY > 60); }
-  onScroll();
-  window.addEventListener('scroll', onScroll, {passive:true});
-
-  var days = Math.max(0, Math.ceil((new Date('2028-01-01T00:00:00Z') - new Date()) / 86400000));
-  document.getElementById('days').textContent = days.toLocaleString();
-
-  var els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
-    els.forEach(function(el){ io.observe(el); });
-    setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); }, 2500);
-  } else {
-    els.forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>

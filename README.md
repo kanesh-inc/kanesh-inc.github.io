@@ -1,16 +1,20 @@
 # Kanesh — Landing Page
 
-Privacy-preserving Digital Product Passports.
+EU Digital Product Passport Compliance Infrastructure.
 **Verify everything. Reveal nothing.**
 
-Static single-page landing site for Kanesh, built from the customer-facing pitch deck.
-No build step, no dependencies — just `index.html` plus `images/`.
+Bilingual (EN / 繁體中文) static landing page for Kanesh, covering:
+- **6 Core Pitch Pillars** (Anti-ERP overlay, ZKP + 3-tier trade-secret shielding, direct EU DPP Registry ACC & eIDAS QTSP signing, multi-tier granularity stitching, one-spine multi-compliance for DPP + Carbon/CBAM, security-first engineering)
+- **Embedded Compliance API & Physical Carrier Binding** (wash labels, hangtags, RFID/NFC converters, legacy ERPs, trade platforms)
+- **Dual Target Sectors**: Batteries & E-Mobility (Feb 2027) and Textiles & Technical Apparel (2028–29)
+
+No build step, no external JS dependencies — just `index.html`, `styles.css`, `app.js`, and `images/`.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+python -m http.server 8080
+# open http://localhost:8080 (or http://localhost:8080/?lang=zh-TW)
 ```
 
 ## Deploy
@@ -19,4 +23,5 @@ Served by GitHub Pages from the `main` branch root.
 
 ## Contact
 
-Ian Lin (林冠辰) · CEO & Co-founder — gclin.ian@gmail.com
+- Email: `info@kanesh.io`
+- LinkedIn: https://www.linkedin.com/in/chia-fu-lin-b18189280
