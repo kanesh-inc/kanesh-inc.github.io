@@ -162,7 +162,7 @@
       "form.notesLabel": "Target EU deadline, annual SKU/label volume, or questions",
       "form.submit": "Open pre-filled email →",
       "form.copy": "Copy summary",
-      "form.note": "Static zero-tracking form: launches your mail client addressed to info@kanesh.io or copies the structured brief.",
+      "form.note": "Static zero-tracking form: launches your mail client addressed to kanesh-inc@gmail.com or copies the structured brief.",
 
       "faq.eyebrow": "FAQ",
       "faq.title": "Common questions.",
@@ -343,7 +343,7 @@
       "form.notesLabel": "目標出貨歐盟時程、年標籤／SKU 規模或想詢問的問題",
       "form.submit": "開啟預填信件寄出 →",
       "form.copy": "複製申請摘要",
-      "form.note": "零追蹤純靜態表單：點擊後將自動帶入內容開啟信箱寄至 info@kanesh.io，或一鍵複製摘要貼給我們。",
+      "form.note": "零追蹤純靜態表單：點擊後將自動帶入內容開啟信箱寄至 kanesh-inc@gmail.com，或一鍵複製摘要貼給我們。",
 
       "faq.eyebrow": "常見問題",
       "faq.title": "合作前最常問的六件事。",
@@ -905,7 +905,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var msg = buildInquiryText();
-        var href = "mailto:info@kanesh.io?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
+        var href = "mailto:kanesh-inc@gmail.com?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
         window.location.href = href;
       });
     }
@@ -915,12 +915,12 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         var msg = buildInquiryText();
-        var full = "To: info@kanesh.io\nSubject: " + msg.subject + "\n\n" + msg.body;
+        var full = "To: kanesh-inc@gmail.com\nSubject: " + msg.subject + "\n\n" + msg.body;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(full).then(function () {
             feedback.textContent = state.lang === "zh-TW"
-              ? "已複製結構化合作摘要，可直接貼上寄至 info@kanesh.io。"
-              : "Copied structured brief to clipboard — paste directly into an email to info@kanesh.io.";
+              ? "已複製結構化合作摘要，可直接貼上寄至 kanesh-inc@gmail.com。"
+              : "Copied structured brief to clipboard — paste directly into an email to kanesh-inc@gmail.com.";
             feedback.style.color = "var(--teal)";
           });
         }
