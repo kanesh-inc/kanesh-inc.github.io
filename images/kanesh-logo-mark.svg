@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 28 28" fill="none">
+  <rect width="28" height="28" rx="6" fill="#0B0B0A" />
+  <!-- Geometric K (right leg angled at 35 deg off vertical) -->
+  <path d="M6.2 7.2V20.2M6.2 14.3L13.7 7.2M9.6 11.2L15.9 20.2" stroke="#F6F5F1" stroke-width="2.1" stroke-linecap="square" />
+  <!-- Teal keyhole aligned exactly parallel (-35 deg) to the right leg of K -->
+  <g transform="translate(17.6 10.2) rotate(-35)" fill="#2DD4BF">
+    <circle cx="0" cy="0" r="2.25" />
+    <path d="M-1.0 1.4H1.0L1.7 6.2H-1.7L-1.0 1.4Z" />
+  </g>
+</svg>
